@@ -1,122 +1,124 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import ResetPassword from "./pages/ResetPassword";
+import ForgotPassword from "./pages/ForgotPassword";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function LoginPage() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="login-page">
+      <div className="login-glow login-glow-one"></div>
+      <div className="login-glow login-glow-two"></div>
+
+      <section className="login-card">
+
+        {/* Logo */}
+        <div className="login-brand">
+          <div className="login-brand-icon">✦</div>
+          <span>Campus Events</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+
+        {/* Welcome */}
+        <div className="welcome-icon">🎓</div>
+
+        <h1>Welcome back!</h1>
+
+        <p className="login-subtitle">
+          Sign in to discover and register for exciting
+          campus events.
+        </p>
+
+        {/* Login Form */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            alert("Login functionality will be connected to the backend.");
+          }}
         >
-          Count is {count}
-        </button>
-      </section>
+          <div className="login-form-group">
+            <label htmlFor="email">Email Address</label>
 
-      <div className="ticks"></div>
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your college email"
+              required
+            />
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <div className="login-form-group">
+            <div className="password-label-row">
+              <label htmlFor="loginPassword">
+                Password
+              </label>
+
+              <Link to="/forgot-password">
+                Forgot password?
+              </Link>
+            </div>
+
+            <input
+              id="loginPassword"
+              type="password"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button className="login-button" type="submit">
+            Sign In
+            <span>→</span>
+          </button>
+        </form>
+
+        {/* Divider */}
+        <div className="login-divider">
+          <span>or</span>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+
+        {/* Register */}
+        <p className="register-text">
+          Don't have an account?
+          <button
+            type="button"
+            onClick={() =>
+              alert("Registration page will be added next.")
+            }
+          >
+            Create an account
+          </button>
+        </p>
+
+        {/* Security */}
+        <div className="login-security">
+          🛡️ Secure campus event platform
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <p className="login-footer">
+        © 2026 Campus Events · Built for campus communities
+      </p>
+    </main>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LoginPage />} />
+
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
+        />
+
+        <Route
+          path="/reset-password"
+          element={<ResetPassword />}
+        />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
